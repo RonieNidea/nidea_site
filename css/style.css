@@ -57,19 +57,25 @@ main {
     padding: 20px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 20px;
 }
 
-
+/* Product Card */
 .product {
     background-color: #fff;
     border: 1px solid #ddd;
     padding: 15px;
-    margin: 15px;
-    width: 300px; 
+    width: 300px;
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 .product img {
@@ -96,16 +102,20 @@ main {
     font-weight: bold;
 }
 
-.product:hover {
-    transform: translateY(-5px);
+/* Buy Now Button */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.2s;
 }
 
-footer {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 10px 0;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+.btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
 }

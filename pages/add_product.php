@@ -13,7 +13,6 @@
         <ul>
             <li><a href="add_category.php">Add Category</a></li>
             <li><a href="add_product.php">Add Product</a></li>
-            <li><a href="delete_product.php">Delete Product</a></li>
             <li><a href="edit_product.php">Edit Product</a></li>
         </ul>
     </nav>

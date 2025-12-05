@@ -15,7 +15,6 @@
         <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="view_orders.php">My Orders</a></li>
-            <li><a href="view_orders.php">Order Details</a></li>
         </ul>
     </nav>
 </header>

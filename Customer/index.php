@@ -14,64 +14,56 @@
         <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="view_orders.php">View Orders</a></li>
-            <li><a href="view_orders.php">Order Details</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
+<?php
+include '../includes/db.php';
 
-    <?php
-    // Include database connection
-    include_once '../includes/db.php'; // Ensure the correct path
+// Show success message
+if (isset($_GET['success'])) {
+    echo "<p class='success-msg'>Order placed successfully!</p>";
+}
 
-    // Fetch products and categories using JOIN
-    $sql = "SELECT products.*, categories.category_name 
-            FROM products 
-            JOIN categories ON products.category_id = categories.category_id
-            ORDER BY FIELD(product_name, 'Bed', 'Sofa', 'Chair')";  // Order products: Bed, Sofa, Chair
-    $result = $conn->query($sql);
+// Fetch products and categories
+$sql = "SELECT products.*, categories.category_name 
+        FROM products 
+        JOIN categories ON products.category_id = categories.category_id
+        ORDER BY FIELD(product_name, 'Bed', 'Sofa', 'Chair')";
+$result = $conn->query($sql);
 
-    // Loop through products and display them
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            // Assign images based on product name
-            $image = "";
-            switch ($row['product_name']) {
-                case 'Bed':
-                    $image = 'bed.jpg';
-                    break;
-                case 'Sofa':
-                    $image = 'sofa.jpg';
-                    break;
-                case 'Chair':
-                    $image = 'chair.jpg';
-                    break;
-                default:
-                    $image = 'default.jpg';  // Default image if product not found
-            }
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $image = match($row['product_name']) {
+            'Bed' => 'bed.jpg',
+            'Sofa' => 'sofa.jpg',
+            'Chair' => 'chair.jpg',
+            default => 'default.jpg'
+        };
 
-            echo "<div class='product'>";
-            // Display the image
-            echo "<img src='../images/" . $image . "' alt='" . $row['product_name'] . "' class='product-image'>";
-            echo "<h3>" . $row['product_name'] . "</h3>";
-            echo "<p>" . $row['description'] . "</p>";
-            echo "<p>Price: ₱" . number_format($row['price'], 2) . "</p>";
-            echo "</div>";
+        echo "<div class='product'>";
+        echo "<img src='../images/{$image}' alt='" . htmlspecialchars($row['product_name']) . "' class='product-image'>";
+        echo "<h3>" . htmlspecialchars($row['product_name']) . "</h3>";
+        echo "<p>" . htmlspecialchars($row['description']) . "</p>";
+        echo "<p>Price: ₱" . number_format($row['price'], 2) . "</p>";
+        echo "<p>Stock: " . intval($row['stock']) . "</p>";
+
+        if (intval($row['stock']) > 0) {
+            echo "<a href='order.php?product_id=" . intval($row['product_id']) . "' class='btn'>Buy Now</a>";
+        } else {
+            echo "<button class='btn' disabled>Out of Stock</button>";
         }
-    } else {
-        echo "No products found.";
+
+        echo "</div>";
     }
+} else {
+    echo "<p>No products found.</p>";
+}
 
-    // Close the connection after the query
-    $conn->close();
-    ?>
-
+$conn->close();
+?>
 </main>
-
-<footer>
-    <p>&copy; 2025 Your Company. All rights reserved.</p>
-</footer>
-
 </body>
 </html>
